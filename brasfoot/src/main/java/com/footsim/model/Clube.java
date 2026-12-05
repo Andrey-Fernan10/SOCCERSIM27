@@ -32,15 +32,70 @@ public class Clube {
         this.elenco = new ArrayList<>();
     }
 
-    public void contratarJogador(Jogador jogador) {
-        this.elenco.add(jogador);
-        jogador.setClube(this.nome);
+public boolean contratarJogador(Jogador jogador) {
+
+    if (jogador == null) {
+        return false;
     }
 
-    public void dispensarJogador(Jogador jogador) {
-        this.elenco.remove(jogador);
-        jogador.setClube(null);
+    if (elenco.contains(jogador)) {
+        return false;
     }
+
+    if (jogador.getClube() != null &&
+        !jogador.getClube().isBlank() &&
+        !jogador.getClube().equals(this.nome)) {
+        return false;
+    }
+
+        this.elenco.add(jogador);
+        jogador.setClube(this.nome);
+
+        return true;
+}
+
+    public boolean dispensarJogador(Jogador jogador) {
+
+        if (jogador == null) {
+            return false;
+        }
+
+        if (this.elenco.remove(jogador)) {
+
+            jogador.setClube(null);
+
+            return true;
+        }
+
+        return false;
+}
+
+    public boolean transferirJogador(Jogador jogador, Clube destino) {
+
+    if (jogador == null || destino == null) {
+        return false;
+    }
+
+    if (this == destino) {
+        return false;
+    }
+
+    if (!this.elenco.contains(jogador)) {
+        return false;
+    }
+
+    if (destino.elenco.contains(jogador)) {
+        return false;
+    }
+
+    this.elenco.remove(jogador);
+
+    destino.elenco.add(jogador);
+
+    jogador.setClube(destino.getNome());
+
+    return true;
+}
 
     public String getNome() {
         return nome;

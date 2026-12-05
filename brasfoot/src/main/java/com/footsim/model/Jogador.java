@@ -1,4 +1,6 @@
 package com.footsim.model;
+import java.util.EnumMap;
+import java.util.Map;
 
 public class Jogador {
 
@@ -22,6 +24,24 @@ public class Jogador {
             return descricao;
         }
     }
+
+    public enum Atributo {
+    DEFESA,
+    REFLEXO,
+    POSICIONAMENTO,
+    SAIDA_GOL,
+    MARCACAO,
+    DESARME,
+    CABECEIO,
+    CRUZAMENTO,
+    VELOCIDADE,
+    RESISTENCIA,
+    PASSE,
+    VISAO_JOGO,
+    DRIBLE,
+    FINALIZACAO,
+    FORCA_FISICA
+}
 
     public enum Posicao {
         GOLEIRO("GOL", "Goleiro"),
@@ -60,8 +80,11 @@ public class Jogador {
     private Integer idade;
     private Integer potencial;
     private Double preco;
+    private Map<Atributo, Integer> atributos;
 
     public Jogador() {
+        this.atributos = new EnumMap<>(Atributo.class);
+        
     }
 
     public Jogador(String nome, Posicao posicao, String clube, Integer forca, Integer idade, Integer potencial, Double preco, Lado lado) {
@@ -75,6 +98,7 @@ public class Jogador {
         this.lado = lado;
     }
 
+    
     public String getNome() {
         return nome;
     }
